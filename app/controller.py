@@ -1,5 +1,5 @@
-from model import analyze_text_with_gemini  # Importing model function to interact with API
-from view import create_interface  # Importing view function to create UI
+from .model import analyze_text_with_gemini  # Relative import
+from .view import create_interface  # Importing view function to create UI
 import streamlit as st
 
 # This function orchestrates the whole process
