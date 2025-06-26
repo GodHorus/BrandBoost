@@ -1,5 +1,6 @@
+from controller import run_app
 import streamlit as st
-from controller import run_app  # Importing the controller to handle logic
+
 
 # Run the app
 if __name__ == "__main__":
