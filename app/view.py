@@ -1,44 +1,62 @@
 import streamlit as st
+from PIL import Image
 
 # Function to create the UI
 def create_interface():
-    # Setting a title for the app
-    st.title("BrandBoost: Company Growth and PR Strategy Advisor")
-    st.markdown("Welcome to **BrandBoost**, your virtual assistant for optimizing your company's development and PR strategies.")
+    # Page Configuration
+    st.set_page_config(page_title="BrandBoost Advisor", page_icon="🚀", layout="centered")
 
-    # Input section with description
-    st.subheader("Tell us about your company:")
-    st.text_area("Enter some key details about your company, such as industry, target audience, current market position, or challenges you're facing.")
+    # Header
+    st.markdown("<h1 style='text-align: center; color: #4CAF50;'>🚀 BrandBoost</h1>", unsafe_allow_html=True)
+    st.markdown("<h4 style='text-align: center; color: gray;'>Company Growth & PR Strategy Advisor</h4>", unsafe_allow_html=True)
+    st.markdown("---")
 
-    # Text area for user input
-    user_input = st.text_area("Company Overview (e.g., Industry, Current Strategy, Challenges)", "")
+    # Intro section
+    st.markdown("Welcome to **BrandBoost**, your virtual assistant for optimizing your company's development and PR strategies. Just provide a brief overview or upload a file, and we’ll guide your growth!")
 
-    # Option to upload a file (could be for more detailed business info)
-    file = st.file_uploader("Or upload your company's business plan or strategy document (Optional)", type=["txt", "pdf", "docx"])
+    # Main Input Section
+    st.markdown("### 🏢 Tell us about your company:")
+    st.markdown("Provide a short summary or upload a document to help us understand your business better.")
 
-    # Button to trigger analysis
-    if st.button("Analyze"):
-        if user_input or file:
-            if file:
-                # Process file if uploaded (could be extended for better file parsing)
-                st.write("Analyzing your file...")
-                # You can add logic here to analyze the file content
-                st.success("File analysis coming soon!")
+    # Use columns for better layout
+    col1, col2 = st.columns([2, 1])
+
+    with col1:
+        user_input = st.text_area(
+            "📋 Company Overview (e.g., Industry, Strategy, Challenges)",
+            placeholder="E.g., We're a SaaS company targeting SMBs, currently struggling with customer retention..."
+        )
+
+    with col2:
+        file = st.file_uploader("📎 Upload Business Plan or Strategy Document", type=["txt", "pdf", "docx"])
+
+    st.markdown("---")
+
+    # Analyze button
+    if st.button("🔍 Analyze"):
+        with st.spinner("Analyzing your input..."):
+            if user_input or file:
+                if file:
+                    st.success("📄 File uploaded successfully! (Analysis feature coming soon)")
+                    # You could add file reading logic here
+
+                if user_input:
+                    st.success("✅ Text received! Generating insights...")
+
+                    st.markdown("### 📈 Strategy Recommendations:")
+                    st.markdown("""
+                    - 🎯 **Targeted Social Media Campaigns**: Leverage Instagram, LinkedIn, or TikTok based on your audience.
+                    - 🧠 **Brand Storytelling**: Build trust and connection by sharing your mission and customer success stories.
+                    - 🤝 **Influencer Collaborations**: Partner with micro-influencers in your niche for authentic reach.
+                    - 💼 **CRM Investments**: Implement or upgrade CRM tools like HubSpot, Salesforce, or Zoho to retain customers.
+                    - 🌱 **Product Diversification**: Explore adjacent markets or services that align with your current offerings.
+                    """)
             else:
-                # Process text input (could include NLP analysis, etc.)
-                st.write("Analyzing company details...")
+                st.error("❗ Please provide some company details or upload a file for analysis.")
 
-                # Placeholder for the analysis result
-                st.success("Here are some strategies for boosting your brand:")
-                # Example strategies based on user input
-                st.write("- Launch a targeted social media campaign to engage your audience.")
-                st.write("- Focus on brand storytelling to increase customer loyalty.")
-                st.write("- Consider influencer partnerships to reach a larger, relevant audience.")
-                st.write("- Invest in customer relationship management (CRM) tools.")
-                st.write("- Evaluate new product or service offerings to diversify revenue streams.")
-
-        else:
-            st.error("Please provide some company details or upload a file for analysis.")
+    # Footer
+    st.markdown("---")
+    st.markdown("<p style='text-align: center; color: gray;'>Made with ❤️ by BrandBoost Team</p>", unsafe_allow_html=True)
 
 # Run the interface
 if __name__ == "__main__":
