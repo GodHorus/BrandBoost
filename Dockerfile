@@ -1,5 +1,5 @@
-# Step 1: Use an official Python image as the base image
-FROM python:3.9-slim
+# Step 1: Use an official Python image with Python 3.10 or higher
+FROM python:3.10-slim
 
 # Step 2: Set the working directory in the container
 WORKDIR /app
@@ -17,5 +17,4 @@ COPY . /app/
 EXPOSE 8501
 
 # Step 7: Define the command to run Streamlit with your app
-# Binding to 0.0.0.0 makes it accessible from any network interface
 CMD ["streamlit", "run", "main.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
