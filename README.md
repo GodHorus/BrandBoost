@@ -20,3 +20,23 @@ Follow these steps to set up **BrandBoost** locally.
 ```bash
 git clone https://github.com/your-username/brandboost.git
 cd brandboost
+
+
+
+### 2. Docker  
+
+step 1:  
+create dockerfile 
+
+step 2:
+write the commands fo the dpocker toi understand the dockerfile and how to run the container
+
+step 3: 
+    after creating then build the docker image
+    docker build -t <name of the docker image> .
+
+
+step 4:
+    after building the image then run the container
+    docker run -p 8501:8501 <name of the docker image>
+
