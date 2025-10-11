@@ -1,5 +1,5 @@
-google
-genai
+google-genai
 dotenv
 streamlit
 PIL
+google-cloud
