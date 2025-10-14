@@ -1,0 +1,7 @@
+google-genai==1.43.0
+dotenv
+streamlit
+Pillow
+google-cloud-aiplatform
+openai
+requests
