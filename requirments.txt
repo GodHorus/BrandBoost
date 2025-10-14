@@ -3,3 +3,5 @@ dotenv
 streamlit
 PIL
 google-cloud
+opena
+requests

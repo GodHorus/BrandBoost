@@ -7,8 +7,6 @@ import streamlit as st
 load_dotenv()
 
 # Get the API key from the environment variable
-# api_key = os.getenv("GOOGLE_API_KEY")
-
 api_key = st.secrets["api_keys"]["GOOGLE_API_KEY"]
 
 # Function to interact with Google Gemini API

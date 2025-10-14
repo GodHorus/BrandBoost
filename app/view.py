@@ -38,19 +38,14 @@ def create_interface():
             if user_input or file:
                 if file:
                     st.success("📄 File uploaded successfully! (Analysis feature coming soon)")
-                    # You could add file reading logic here
+
+                    # You can implement file-reading logic here and send content to API
 
                 if user_input:
                     st.success("✅ Text received! Generating insights...")
 
-                    st.markdown("### 📈 Strategy Recommendations:")
-                    st.markdown("""
-                    - 🎯 **Targeted Social Media Campaigns**: Leverage Instagram, LinkedIn, or TikTok based on your audience.
-                    - 🧠 **Brand Storytelling**: Build trust and connection by sharing your mission and customer success stories.
-                    - 🤝 **Influencer Collaborations**: Partner with micro-influencers in your niche for authentic reach.
-                    - 💼 **CRM Investments**: Implement or upgrade CRM tools like HubSpot, Salesforce, or Zoho to retain customers.
-                    - 🌱 **Product Diversification**: Explore adjacent markets or services that align with your current offerings.
-                    """)
+                    return user_input  # Return user input for model processing
+
             else:
                 st.error("❗ Please provide some company details or upload a file for analysis.")
 
@@ -58,6 +53,4 @@ def create_interface():
     st.markdown("---")
     st.markdown("<p style='text-align: center; color: gray;'>Made with ❤️ by BrandBoost Team</p>", unsafe_allow_html=True)
 
-# Run the interface
-if __name__ == "__main__":
-    create_interface()
+    return None  # Return None if the user didn't input anything

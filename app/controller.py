@@ -1,10 +1,10 @@
-from .model import analyze_text_with_gemini  # Relative import
-from .view import create_interface  # Importing view function to create UI
+from .model import analyze_text_with_gemini  # Import model function
+from .view import create_interface  # Import view function to create UI
 import streamlit as st
 
 # This function orchestrates the whole process
 def run_app():
-    # Step 1: Get user input from Streamlit UI
+    # Step 1: Get user input from Streamlit UI (view)
     user_input = create_interface()
     
     # Step 2: If user input is provided, proceed with the analysis
