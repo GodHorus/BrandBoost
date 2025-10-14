@@ -1,7 +1,7 @@
 google-genai==1.43.0
 dotenv
 streamlit
-PIL
-google-cloud
-opena
+Pillow
+google-cloud-aiplatform
+openai
 requests
