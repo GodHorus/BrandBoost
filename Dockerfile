@@ -8,6 +8,8 @@ WORKDIR /app
 COPY requirements.txt /app/
 
 # Step 4: Install the dependencies inside the container
+RUN pip install --upgrade pip
+
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Step 5: Copy the entire project into the container
